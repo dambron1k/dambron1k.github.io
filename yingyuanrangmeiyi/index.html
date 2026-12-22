@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影院_沉浸式观影体验_城市影城排片与会员服务</title>
+<meta name="description" content="星幕影院官方站，提供沉浸式影厅、实时排片查询、会员权益与影视资讯，打造舒适观影空间，享受每一次银幕时刻。">
+<meta name="keywords" content="影院,影城,排片,观影,IMAX,电影票">
+<link rel="canonical" href="https://www.xingmu-cinema.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="影院_沉浸式观影体验_城市影城排片与会员服务">
+<meta property="og:description" content="星幕影院官方站，提供沉浸式影厅、实时排片查询、会员权益与影视资讯。">
+<style>
+:root{
+  --brand:#1f4d8b;
+  --brand-2:#2f7bd1;
+  --brand-3:#57a8f0;
+  --accent:#f2a13b;
+  --ink:#1b2430;
+  --ink-2:#3b4656;
+  --muted:#6b7686;
+  --line:#dfe6ef;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(31,77,139,.10);
+  --radius:16px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(1.75rem,1.2rem + 2.2vw,2.9rem)}
+h2{font-size:clamp(1.35rem,1.05rem + 1.1vw,1.95rem)}
+h3{font-size:clamp(1.05rem,.95rem + .4vw,1.25rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:999}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,248,252,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.06em}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(47,123,209,.35);
+}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;cursor:pointer;color:var(--ink);
+}
+.nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);font-size:.95rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#e6effa;color:var(--brand)}
+.search-box{display:flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .5rem .3rem .85rem}
+.search-box input{border:0;background:transparent;outline:none;width:9.5rem;font-size:.9rem;color:var(--ink)}
+.search-box input::placeholder{color:#9aa6b5}
+.btn{
+  display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;
+  padding:.6rem 1.2rem;border-radius:999px;transition:transform .18s,box-shadow .18s,background .18s;
+  background:var(--brand);color:#fff;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(31,77,139,.28)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid #c9dcf3}
+.btn.amber{background:var(--accent);color:#3a2500}
+.btn.sm{padding:.38rem .85rem;font-size:.85rem}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#112f57 0%,#1f4d8b 45%,#2f7bd1 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 380px at 78% 20%,rgba(87,168,240,.35),transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;padding:3.2rem 0 3rem}
+.hero-eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:.28rem .85rem;border-radius:999px;margin-bottom:1rem}
+.hero p.lead{color:#dbe8f8;font-size:clamp(1rem,.95rem + .3vw,1.12rem);max-width:52ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2rem;border-top:1px solid rgba(255,255,255,.18);padding-top:1.2rem}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff}
+.hero-stats span{font-size:.82rem;color:#bcd3ee}
+.hero-poster{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(8,20,38,.45);border:1px solid rgba(255,255,255,.18)}
+.hero-poster img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(17,47,87,.82);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:.55rem .9rem;font-size:.82rem;color:#e8f1fb;
+}
+
+/* sections */
+section{padding:3.2rem 0}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head .kicker{color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.4rem;display:block}
+.section-head p{color:var(--muted)}
+.bg-white{background:#fff}
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:0 2px 10px rgba(31,77,139,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7dbf5}
+.card h3{color:var(--brand);margin-bottom:.4rem}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0}
+.card .tag{display:inline-block;font-size:.75rem;color:var(--brand-2);background:#e8f1fb;border-radius:999px;padding:.15rem .65rem;margin-bottom:.6rem}
+
+/* filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.35rem .95rem;font-size:.88rem;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-count{font-size:.85rem;color:var(--muted);margin-left:auto}
+
+/* movie cards */
+.movie{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.movie:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.movie img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.movie-body{padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.movie-body h3{margin:0;font-size:1.05rem;color:var(--ink)}
+.meta{font-size:.82rem;color:var(--muted)}
+.stars{color:var(--accent);font-size:.85rem;letter-spacing:.05em}
+.movie-actions{display:flex;gap:.5rem;margin-top:auto;flex-wrap:wrap}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;
+  font-size:.82rem;cursor:pointer;color:var(--ink-2);font-family:inherit;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand-3);color:var(--brand)}
+.icon-btn.on{background:#e6effa;border-color:var(--brand-3);color:var(--brand);font-weight:600}
+.icon-btn.liked{background:#fdeef0;border-color:#f0a7b3;color:#c0234a}
+
+/* hall list */
+.halls{display:grid;gap:1rem}
+.hall{
+  display:grid;grid-template-columns:180px 1fr;gap:1.2rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;align-items:stretch;
+}
+.hall img{width:100%;height:100%;object-fit:cover;min-height:150px}
+.hall-info{padding:1.1rem 1.2rem 1.2rem}
+.hall-info h3{color:var(--brand);margin-bottom:.35rem}
+.hall-info p{color:var(--ink-2);font-size:.94rem;margin-bottom:.6rem}
+.spec{display:flex;flex-wrap:wrap;gap:.45rem}
+.spec span{font-size:.78rem;background:#eef4fb;color:var(--brand);border-radius:8px;padding:.18rem .6rem}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+details.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem}
+details.q summary{
+  cursor:pointer;padding:.85rem 0;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"＋";color:var(--brand-2);font-weight:700;flex:none}
+details.q[open] summary::after{content:"－"}
+details.q p{margin:0 0 .9rem;color:var(--ink-2);font-size:.94rem}
+
+/* news */
+.news-list{display:grid;gap:1rem}
+.news-item{
+  display:grid;grid-template-columns:150px 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s;
+}
+.news-item:hover{box-shadow:var(--shadow)}
+.news-item img{width:100%;height:100%;object-fit:cover;min-height:110px}
+.news-item .nb{padding:1rem 1.1rem}
+.news-item time{font-size:.78rem;color:var(--brand-2);font-weight:600}
+.news-item h3{font-size:1rem;margin:.25rem 0 .35rem}
+.news-item p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* membership band */
+.band{
+  background:linear-gradient(135deg,#12325c,#1f4d8b 60%,#2f7bd1);color:#fff;border-radius:24px;
+  padding:2.4rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.band h2{color:#fff}
+.band p{color:#d6e5f7}
+.band ul{margin:0 0 1.2rem;padding-left:1.1rem;color:#d6e5f7;font-size:.95rem}
+.band li{margin-bottom:.35rem}
+.ticket{
+  background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.45);border-radius:16px;padding:1.3rem;
+  backdrop-filter:blur(4px);
+}
+.ticket .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.35rem;letter-spacing:.16em;color:#fff;margin:.4rem 0 .7rem}
+.ticket small{color:#bcd3ee;display:block;font-size:.8rem}
+
+/* footer */
+footer{background:#132a45;color:#c8d7e9;padding:2.8rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+footer a{color:#c8d7e9;font-size:.9rem;display:block;padding:.14rem 0;transition:color .2s}
+footer a:hover{color:#7ec0ff}
+footer p{font-size:.9rem;color:#9fb6cf}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#8ea7c2}
+
+/* toast & backtotop */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#132a45;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:300;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:200;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 24px rgba(31,77,139,.35);
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-2)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.4rem 0}
+  .hero-poster{order:-1}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .band{grid-template-columns:1fr;padding:1.8rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    display:none;position:absolute;left:1rem;right:1rem;top:100%;margin-top:.4rem;
+    flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:.6rem;box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.65rem .8rem}
+  .search-box{width:100%;margin-top:.5rem}
+  .search-box input{width:100%}
+  .site-header .header-inner{position:relative}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hall,.news-item{grid-template-columns:1fr}
+  .hall img,.news-item img{min-height:170px;max-height:220px}
+  .hero-stats{gap:1.1rem}
+  section{padding:2.2rem 0}
+  .filter-count{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="影院 星幕影城首页">
+      <span class="logo-mark" aria-hidden="true">影</span>影院
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#halls">影厅介绍</a>
+      <a href="#movies">正在热映</a>
+      <a href="#service">会员服务</a>
+      <a href="#news">影视资讯</a>
+      <a href="#faq">购票问答</a>
+      <div class="search-box">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">搜索影片</label>
+        <input id="q" type="search" placeholder="搜索影片或影厅" autocomplete="off">
+        <button class="btn sm" id="searchBtn" type="button">搜索</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-eyebrow">星幕影城 · 城市光影空间</span>
+        <h1 id="heroTitle">影院，让每一次观影都成为值得记住的时刻</h1>
+        <p class="lead">星幕影院坐落于城市核心商圈，配置杜比全景声影厅、巨幕厅与亲子厅，提供智能选座与在线购票服务，让排片查询、取票入场和观影休息都更加顺畅。走进影院，银幕亮起的那一刻，故事才真正开始。</p>
+        <div class="hero-actions">
+          <a class="btn amber" href="#movies">查看今日排片</a>
+          <a class="btn ghost" href="#service">了解会员权益</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12</b><span>个主题影厅</span></div>
+          <div><b>2,180</b><span>个舒适座椅</span></div>
+          <div><b>4K</b><span>激光放映系统</span></div>
+          <div><b>24h</b><span>在线购票服务</span></div>
+        </div>
+      </div>
+      <figure class="hero-poster" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70" alt="影院放映厅内一排排红色座椅与弧形银幕实景" loading="eager" width="1000" height="750">
+        <figcaption class="hero-badge">巨幕厅 · 声光同步 · 座椅舒适</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="halls" class="bg-white" aria-labelledby="hallsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Theaters</span>
+        <h2 id="hallsTitle">五类影厅，总有一种适合你和家人</h2>
+        <p>从商业大片到亲子动画，不同的观影场景需要不同的影厅配置。以下影厅均配备恒温新风与无障碍通道，日常维护以观众口碑为参考持续优化。</p>
+      </div>
+      <div class="halls">
+        <article class="hall">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=70" alt="影院巨幕影厅的宽幅银幕与环绕音响设备" loading="lazy" width="600" height="400">
+          <div class="hall-info">
+            <h3>巨幕厅 · 声画震撼</h3>
+            <p>24 米宽幅银幕配合高亮激光放映，暗部细节与高光层次都得到保留。适合动作大片、科幻电影和纪录片首映，观众席前后坡度经过实测调整，后排视野同样开阔。</p>
+            <div class="spec"><span>24m 银幕</span><span>激光放映</span><span>全景声音响</span><span>独立散场通道</span></div>
+          </div>
+        </article>
+        <article class="hall">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=600&q=70" alt="影院豪华影厅中的宽体电动座椅与扶手杯架" loading="lazy" width="600" height="400">
+          <div class="hall-info">
+            <h3>尊享厅 · 宽体电动座椅</h3>
+            <p>座椅间距加宽至 1.4 米，配备独立扶手桌与无线充电面板。影厅人数控制在百人以内，散场时动线更从容，适合情侣观影与小型包场活动。</p>
+            <div class="spec"><span>1.4m 间距</span><span>电动调节</span><span>无线充电</span><span>限量 96 座</span></div>
+          </div>
+        </article>
+        <article class="hall">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=70" alt="影院亲子影厅的柔和灯光与儿童友好座椅" loading="lazy" width="600" height="400">
+          <div class="hall-info">
+            <h3>亲子厅 · 低亮度柔光环境</h3>
+            <p>灯光亮度经过柔和化处理，避免儿童观影时眼睛疲劳；座椅可拼接成连排座，方便家长看护。厅内设有母婴休息角，并提供儿童专属座椅垫。</p>
+            <div class="spec"><span>柔光照明</span><span>可拼接座椅</span><span>母婴角</span><span>童车停放区</span></div>
+          </div>
+        </article>
+        <article class="hall">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=70" alt="影院艺术影厅内经典胶片放映机与复古装修风格" loading="lazy" width="600" height="400">
+          <div class="hall-info">
+            <h3>艺术厅 · 经典影片与专题展映</h3>
+            <p>以中小成本影片和修复版经典片放映为主，每月推出主题展映单元。银幕比例更接近学院画幅，适合细腻叙事与长镜头作品，观影氛围安静而专注。</p>
+            <div class="spec"><span>学院画幅</span><span>月度展映</span><span>导演交流</span><span>映后座谈</span></div>
+          </div>
+        </article>
+        <article class="hall">
+          <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=600&q=70" alt="影院 VIP 影厅的独立包厢与点单服务台" loading="lazy" width="600" height="400">
+          <div class="hall-info">
+            <h3>VIP 包场厅 · 私人定制放映</h3>
+            <p>支持生日会、企业团建与影迷沙龙等定制放映，可自选片源与播放时间。厅内提供简餐与热饮服务，配套独立休息区，适合 20 至 40 人的小型聚会。</p>
+            <div class="spec"><span>自选片源</span><span>独立休息区</span><span>简餐热饮</span><span>20-40 人</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="movies" aria-labelledby="moviesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Now Showing</span>
+        <h2 id="moviesTitle">正在热映：今日影院排片一览</h2>
+        <p>今日排片覆盖早场至深夜场，支持在线选座与会员折扣。点击筛选可快速定位适合的影片类型，实际场次以影城当日公告为准。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="影片类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部影片</button>
+        <button class="chip" data-filter="action" aria-pressed="false">动作冒险</button>
+        <button class="chip" data-filter="family" aria-pressed="false">亲子动画</button>
+        <button class="chip" data-filter="drama" aria-pressed="false">剧情文艺</button>
+        <button class="chip" data-filter="scifi" aria-pressed="false">科幻悬疑</button>
+        <span class="filter-count" id="filterCount" aria-live="polite">共 8 部影片</span>
+      </div>
+
+      <div class="grid g4" id="movieGrid">
+        <article class="movie" data-cat="action">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=500&q=70" alt="动作片《长夜追击》影院海报风格的城市夜景画面" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>长夜追击</h3>
+            <div class="meta">动作冒险 · 128 分钟 · 巨幕厅</div>
+            <div class="stars">★ 8.7</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《长夜追击》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《长夜追击》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="scifi">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=70" alt="科幻片《星轨之城》影院海报风格的蓝色星球与光轨" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>星轨之城</h3>
+            <div class="meta">科幻悬疑 · 141 分钟 · 巨幕厅</div>
+            <div class="stars">★ 8.9</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《星轨之城》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《星轨之城》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="family">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=500&q=70" alt="亲子动画《云朵工坊》影院海报风格的彩纸与手工场景" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>云朵工坊</h3>
+            <div class="meta">亲子动画 · 92 分钟 · 亲子厅</div>
+            <div class="stars">★ 8.4</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《云朵工坊》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《云朵工坊》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="drama">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=500&q=70" alt="剧情片《海雾之上》影院海报风格的清晨海面与渔船" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>海雾之上</h3>
+            <div class="meta">剧情文艺 · 116 分钟 · 艺术厅</div>
+            <div class="stars">★ 8.6</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《海雾之上》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《海雾之上》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="action">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=500&q=70" alt="动作片《铁轨尽头》影院海报风格的铁轨与逆光身影" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>铁轨尽头</h3>
+            <div class="meta">动作冒险 · 134 分钟 · 尊享厅</div>
+            <div class="stars">★ 8.2</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《铁轨尽头》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《铁轨尽头》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="family">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=500&q=70" alt="亲子动画《小小灯塔》影院海报风格的灯塔与星空插画" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>小小灯塔</h3>
+            <div class="meta">亲子动画 · 84 分钟 · 亲子厅</div>
+            <div class="stars">★ 8.5</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《小小灯塔》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《小小灯塔》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="scifi">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=500&q=70" alt="科幻悬疑《回声实验》影院海报风格的放映机光影" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>回声实验</h3>
+            <div class="meta">科幻悬疑 · 109 分钟 · 艺术厅</div>
+            <div class="stars">★ 8.1</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《回声实验》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《回声实验》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="movie" data-cat="drama">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=500&q=70" alt="剧情文艺《散场之后》影院海报风格的空座位与微光" loading="lazy" width="500" height="667">
+          <div class="movie-body">
+            <h3>散场之后</h3>
+            <div class="meta">剧情文艺 · 97 分钟 · 尊享厅</div>
+            <div class="stars">★ 8.8</div>
+            <div class="movie-actions">
+              <button class="icon-btn" data-like type="button" aria-label="为《散场之后》点赞">♡ 点赞 <span>0</span></button>
+              <button class="icon-btn" data-fav type="button" aria-label="收藏《散场之后》">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" class="bg-white" aria-labelledby="serviceTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Membership</span>
+        <h2 id="serviceTitle">影院会员服务与观影体验升级</h2>
+        <p>成为星幕影城会员后，购票、取票与观影的每个环节都更省心。会员数据与线上小程序同步，无需携带实体卡。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="tag">价格权益</span>
+          <h3>会员折扣与积分</h3>
+          <p>会员购票享受固定折扣，每消费一元累计积分，积分可兑换小食、周边与免费观影券。黄金周与贺岁档提前 48 小时开放优选场次，热门影院座位不再靠抢。</p>
+        </article>
+        <article class="card">
+          <span class="tag">快捷入场</span>
+          <h3>二维码取票与自助通道</h3>
+          <p>线上购票后自动生成取票二维码，影城大厅设有六台自助取票机，平均取票时间在 20 秒内。会员通道支持刷脸核验入场，开映前十分钟到厅也能从容落座。</p>
+        </article>
+        <article class="card">
+          <span class="tag">亲子友好</span>
+          <h3>儿童身高票与座椅垫</h3>
+          <p>一米三以下儿童可享受优惠票价，亲子厅提供加高座椅垫与专用杯架。工作人员会在开演前协助调整座位，减少儿童观影时的不适与走动。</p>
+        </article>
+        <article class="card">
+          <span class="tag">观影环境</span>
+          <h3>恒温新风与低噪空调</h3>
+          <p>影厅温度根据场次人数动态调节，新风系统每小时换气六次。空调出风口采用低噪设计，观影过程中几乎听不到风噪，长时间佩戴也不会有压迫感。</p>
+        </article>
+        <article class="card">
+          <span class="tag">无障碍</span>
+          <h3>无障碍座位与陪同票</h3>
+          <p>每个影厅均预留轮椅专座与扶手过道，配备折叠过渡坡板。视障与听障观众可提前预约无障碍场次，影城提供字幕眼镜与语音导览设备。</p>
+        </article>
+        <article class="card">
+          <span class="tag">团体服务</span>
+          <h3>团体包场与观影沙龙</h3>
+          <p>企业团建、学校观影与影迷沙龙可在 VIP 包场厅定制。影城提供片源建议、放映技术支持与场地布置方案，适合三十人以内的小型观影活动。</p>
+        </article>
+      </div>
+
+      <div class="band" style="margin-top:2rem">
+        <div>
+          <h2>星幕会员年卡，全年观影更划算</h2>
+          <p>年卡适用于星幕影城全部门店与全部影厅，含工作日早场免费升舱、生日当月双人观影券等权益。</p>
+          <ul>
+            <li>全年购票会员价，不再叠加复杂规则</li>
+            <li>每季度一次免费双人观影资格</li>
+            <li>会员专属客服通道，改签退票专人处理</li>
+            <li>积分可兑换限量周边与纪念海报</li>
+          </ul>
+          <button class="btn amber" id="joinBtn" type="button">领取会员体验券</button>
+        </div>
+        <div class="ticket" aria-label="会员体验券示例">
+          <small>星幕影城 · 会员体验券</small>
+          <div class="code">XM-2026-1203</div>
+          <small>有效期至 2026 年 12 月 31 日 · 仅限本人使用</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Cinema Journal</span>
+        <h2 id="newsTitle">影院资讯与观影指南</h2>
+        <p>影城动态、排片解读与观影实用建议，帮助你更高效地安排每次走进影院的时间。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=70" alt="影院大厅排队购票与自助取票机场景" loading="lazy" width="500" height="330">
+          <div class="nb">
+            <time datetime="2026-12-03">2026年12月3日</time>
+            <h3>贺岁档影院排片今日更新，巨幕厅加开夜场</h3>
+            <p>随着多部新片定档，星幕影城从本周起在巨幕厅加开 22 点夜场，并延长周边停车场夜间开放时间，方便晚场观众离场。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=500&q=70" alt="观众在影院休息区查看手机上的电影票二维码" loading="lazy" width="500" height="330">
+          <div class="nb">
+            <time datetime="2026-11-28">2026年11月28日</time>
+            <h3>如何选到视野更好的影院座位？一份实用参考</h3>
+            <p>一般建议选择银幕中心线向后 60% 至 75% 的排数与中轴区域。巨幕厅因银幕较宽，可适当后移两排以获得完整画面。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=500&q=70" alt="影院艺术厅放映前的安静座位区与微弱地灯" loading="lazy" width="500" height="330">
+          <div class="nb">
+            <time datetime="2026-11-20">2026年11月20日</time>
+            <h3>艺术厅十二月展映单元：修复经典与长镜头佳作</h3>
+            <p>本月艺术厅将上映六部修复版经典影片，每场映后设有二十分钟交流环节，观众可凭票领取专题册，数量有限先到先得。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=500&q=70" alt="影院音响系统与影厅环绕扬声器特写" loading="lazy" width="500" height="330">
+          <div class="nb">
+            <time datetime="2026-11-11">2026年11月11日</time>
+            <h3>影厅声学升级完成，全景声音响覆盖全部主厅</h3>
+            <p>经过两周调试，影城七号至十二号厅的音响系统完成升级，低频下潜与声场定位均有提升，首映场次观众可现场体验。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-white" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">影院购票与入场常见问题</h2>
+        <p>关于票务、改签与观影秩序的常见疑问，这里给出统一说明，若仍有不清楚的地方可前往观影服务台咨询。</p>
+      </div>
+      <div class="faq">
+        <details class="q" open>
+          <summary>网上买的电影票可以改签吗？</summary>
+          <p>开映前 30 分钟可在购票页面申请改签同一影片的其他场次，每张票限改签一次。会员不受时段限制，非会员在热门档期可能需要补差价。</p>
+        </details>
+        <details class="q">
+          <summary>儿童观影需要购票吗？</summary>
+          <p>身高 1.3 米以下儿童可在家长陪同下入场，需购买儿童票并占用座位。已购成人票的家长可为随行儿童办理连座，方便在亲子厅照看。</p>
+        </details>
+        <details class="q">
+          <summary>可以携带外带食物进入影厅吗？</summary>
+          <p>瓶装饮料与零食可以带入影厅，建议选择无强烈气味的食物。热食与气味较重的食品请在影城休息区食用，以免影响周围观众观影。</p>
+        </details>
+        <details class="q">
+          <summary>迟到了还能入场吗？</summary>
+          <p>仍然可以入场，但为了避免遮挡他人视线，工作人员会引导从侧门进入并就近安排临时座位，待节奏平缓的场段再回到原座位。</p>
+        </details>
+        <details class="q">
+          <summary>影城提供停车优惠吗？</summary>
+          <p>凭当日电影票根或电子票据可在服务台办理停车减免，普通场次减免两小时，会员及包场客户可延长至四小时，具体以停车场公示为准。</p>
+        </details>
+        <details class="q">
+          <summary>会员积分如何查询与兑换？</summary>
+          <p>登录影城小程序进入会员中心即可查看积分明细，每 100 积分可兑换指定小食或观影券。兑换后的券码有效期 30 天，逾期不予补发。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>星幕影城</h4>
+        <p>影院，是一座城市里流动的光影空间。我们持续优化放映质量、座椅舒适度与观众动线，让每一次入场都值得期待。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="#halls">影厅介绍</a>
+        <a href="#movies">正在热映</a>
+        <a href="#service">会员服务</a>
+        <a href="#news">影视资讯</a>
+        <a href="#faq">购票问答</a>
+      </div>
+      <div>
+        <h4>观影服务</h4>
+        <a href="#movies">今日排片</a>
+        <a href="#service">会员年卡</a>
+        <a href="#service">团体包场</a>
+        <a href="#faq">改签退票</a>
+        <a href="#top">无障碍观影</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <a href="#top">影城前台：观影服务台</a>
+        <a href="#top">服务热线：工作日 9:00-22:00</a>
+        <a href="#top">合作咨询：团体与影迷沙龙</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 星幕影城 版权所有</span>
+      <span>页面更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索前端过滤 */
+  var q = document.getElementById('q');
+  var searchBtn = document.getElementById('searchBtn');
+  var grid = document.getElementById('movieGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.movie'));
+  var countEl = document.getElementById('filterCount');
+  var activeFilter = 'all';
+
+  function applyFilters(){
+    var kw = (q.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var title = (card.querySelector('h3').textContent || '').toLowerCase();
+      var meta = (card.querySelector('.meta').textContent || '').toLowerCase();
+      var okCat = (activeFilter === 'all') || (cat === activeFilter);
+      var okKw = (!kw) || title.indexOf(kw) !== -1 || meta.indexOf(kw) !== -1;
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    countEl.textContent = kw ? ('匹配到 ' + visible + ' 部影片') : ('共 ' + visible + ' 部影片');
+  }
+
+  searchBtn.addEventListener('click', function(){
+    applyFilters();
+    var kw = q.value.trim();
+    if(kw && countEl.textContent.indexOf('0 部') !== -1){
+      showToast('没有找到相关影片，试试其他关键词');
+    } else if(kw){
+      showToast('已按“' + kw + '”筛选影院排片');
+    }
+  });
+  q.addEventListener('input', applyFilters);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); searchBtn.click(); }
+  });
+
+  /* 类型标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilters();
+      showToast('已切换至：' + chip.textContent);
+    });
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(span.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? (n + 1) : Math.max(0, n - 1);
+      btn.innerHTML = (liked ? '♥ 已赞 ' : '♡ 点赞 ') + '<span>' + span.textContent + '</span>';
+      if(!btn.classList.contains('liked')){ btn.querySelector('span').textContent = span.textContent; }
+      showToast(liked ? '点赞成功，感谢你的喜欢' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏，方便下次查看排片' : '已取消收藏');
+    });
+  });
+
+  /* 会员体验券 */
+  var joinBtn = document.getElementById('joinBtn');
+  if(joinBtn){
+    joinBtn.addEventListener('click', function(){
+      showToast('会员体验券已领取，凭券码 XM-2026-1203 到观影服务台核销');
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 初始计数 */
+  applyFilters();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovieTheater",
+  "name": "星幕影城",
+  "alternateName": "影院",
+  "description": "星幕影院提供巨幕厅、尊享厅、亲子厅、艺术厅与VIP包场厅，支持在线排片查询、会员购票与团体观影服务。",
+  "url": "https://www.xingmu-cinema.example/",
+  "dateModified": "2026-12-03",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.xingmu-cinema.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "4K 激光放映", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "全景声音响", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "无障碍通道", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "亲子影厅", "value": true}
+  ]
+}
+</script>
+</body>
+</html>
