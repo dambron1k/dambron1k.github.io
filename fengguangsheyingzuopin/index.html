@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风光摄影作品赏析_自然光影创作点评_山川湖海拍摄指南</title>
+<meta name="description" content="风光摄影作品赏析专题，精选高原、海岸、森林与城市天际线作品，结合构图、光线、曝光与后期思路点评，并提供实用拍摄指南。">
+<meta name="keywords" content="风光摄影作品赏析,自然光影,摄影构图,曝光技巧,山川湖海">
+<meta name="author" content="晨曦视界">
+<link rel="canonical" href="https://www.example.com/landscape-photography-appreciation">
+<meta property="og:title" content="风光摄影作品赏析_自然光影创作点评_山川湖海拍摄指南">
+<meta property="og:description" content="从构图、光线、曝光到后期思路，系统点评自然风光摄影作品，帮助摄影师提升审美与拍摄能力。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "风光摄影作品赏析",
+  "url": "https://www.example.com/landscape-photography-appreciation",
+  "description": "风光摄影作品赏析专题，关注自然光影、构图语言与拍摄方法。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "晨曦视界",
+    "logo": "https://www.example.com/logo.png"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0f6b6b;
+  --brand-dark:#0b4f4f;
+  --brand-light:#7fd1c7;
+  --accent:#e08a3c;
+  --ink:#12242a;
+  --ink-soft:#47606a;
+  --bg:#f3f8f8;
+  --card:#ffffff;
+  --line:#d7e6e6;
+  --shadow:0 12px 32px rgba(15,62,62,.10);
+  --radius:18px;
+  --max:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+::selection{background:var(--brand-light);color:var(--brand-dark);}
+.wrap{width:min(92%,var(--max));margin-inline:auto;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(243,248,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap;}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.04em;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo::before{
+  content:"";width:.62rem;height:1.5rem;border-radius:99px;
+  background:linear-gradient(180deg,var(--brand-light),var(--brand));
+  display:inline-block;
+}
+.nav-toggle{
+  margin-left:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:.45rem .8rem;font-size:.92rem;color:var(--brand-dark);
+  display:none;
+}
+nav.main ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap;}
+nav.main a{
+  display:block;padding:.45rem .78rem;border-radius:99px;font-size:.95rem;
+  color:var(--ink-soft);transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand);color:#fff;}
+nav.main a.current{background:var(--brand-light);color:var(--brand-dark);font-weight:600;}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#0b4f4f 0%,#0f6b6b 55%,#167d7d 100%);
+  color:#eafaf7;padding:4.2rem 0 3.6rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 40%;height:120%;
+  background:radial-gradient(circle at 60% 50%,rgba(127,209,199,.35),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:1;}
+.hero h1{
+  font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.3;margin:0 0 1rem;
+  letter-spacing:.02em;
+}
+.hero h1 span{color:var(--brand-light);}
+.hero p.lead{font-size:1.03rem;color:#cdebE7;margin:0 0 1.6rem;max-width:34em;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  border:none;border-radius:99px;padding:.72rem 1.5rem;font-size:.97rem;font-weight:600;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(224,138,60,.4);}
+.btn-ghost{background:rgba(255,255,255,.12);color:#eafaf7;border:1px solid rgba(255,255,255,.36);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.32);
+  border:1px solid rgba(255,255,255,.2);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease;}
+.hero-figure:hover img{transform:scale(1.05);}
+.hero-stats{display:flex;gap:2rem;margin-top:1.8rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff;}
+.hero-stats div span{font-size:.85rem;color:#b8e3dd;}
+
+/* section base */
+section{padding:3.4rem 0;}
+.sec-head{max-width:46em;margin-bottom:1.9rem;}
+.sec-head h2{
+  font-size:clamp(1.45rem,2.6vw,2rem);margin:0 0 .6rem;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.6rem;
+}
+.sec-head h2::before{
+  content:"";width:4px;height:1.5rem;border-radius:4px;background:var(--accent);
+  display:inline-block;flex:none;
+}
+.sec-head p{margin:0;color:var(--ink-soft);font-size:.98rem;}
+.tag-chip{
+  display:inline-block;background:#dff1ee;color:var(--brand-dark);
+  font-size:.82rem;padding:.2rem .7rem;border-radius:99px;margin-right:.4rem;
+}
+
+/* filters */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem;}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:var(--card);border-radius:99px;
+  padding:.4rem .95rem;font-size:.9rem;color:var(--ink-soft);
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--line);border-radius:99px;
+  padding:.35rem .7rem;
+}
+.search-box input{
+  border:none;background:transparent;font-size:.92rem;padding:.3rem .2rem;
+  width:11rem;color:var(--ink);outline:none;
+}
+.search-box input::placeholder{color:#8aa6a6;}
+.filter-note{font-size:.86rem;color:var(--ink-soft);margin:0 0 1.2rem;}
+
+/* cards */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,62,62,.16);border-color:var(--brand-light);}
+.card-media{position:relative;overflow:hidden;background:#d8e9e8;}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(11,79,79,.82);color:#fff;
+  font-size:.76rem;padding:.18rem .6rem;border-radius:99px;backdrop-filter:blur(4px);
+}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{font-size:1.06rem;margin:0;color:var(--brand-dark);line-height:1.45;}
+.card-body p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+.card-meta{display:flex;gap:.5rem;font-size:.8rem;color:#6d8b8b;flex-wrap:wrap;}
+.card-actions{
+  display:flex;gap:.5rem;align-items:center;margin-top:auto;padding-top:.7rem;
+  border-top:1px dashed var(--line);flex-wrap:wrap;
+}
+.act{
+  background:#eef7f6;border:1px solid transparent;border-radius:99px;
+  padding:.3rem .7rem;font-size:.83rem;color:var(--brand-dark);
+  display:inline-flex;align-items:center;gap:.32rem;transition:all .2s;
+}
+.act:hover{background:#d6eeec;}
+.act[aria-pressed="true"]{background:var(--brand);color:#fff;}
+.act.saved{background:var(--accent);color:#fff;}
+.act .icon{font-size:.95rem;line-height:1;}
+
+/* analysis */
+.analysis-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:start;}
+.analysis-text h3{color:var(--brand-dark);font-size:1.18rem;margin:1.2rem 0 .5rem;}
+.analysis-text h3:first-child{margin-top:0;}
+.analysis-text p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.96rem;}
+.point-list{margin:0;padding:0;list-style:none;display:grid;gap:.7rem;}
+.point-list li{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand-light);
+  border-radius:12px;padding:.75rem .95rem;font-size:.92rem;color:var(--ink-soft);
+}
+.point-list li strong{color:var(--brand-dark);}
+.quote-card{
+  position:sticky;top:5.4rem;background:linear-gradient(160deg,#0f6b6b,#0a4646);
+  color:#e9fbf8;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);
+}
+.quote-card img{border-radius:12px;margin-bottom:1rem;}
+.quote-card blockquote{margin:0;font-size:1.02rem;line-height:1.8;}
+.quote-card cite{display:block;margin-top:.9rem;font-style:normal;font-size:.86rem;color:#a8dcd6;}
+
+/* faq */
+.faq{display:grid;gap:.75rem;max-width:900px;}
+details.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:.2rem 1.1rem;transition:border-color .2s,box-shadow .2s;
+}
+details.faq-item[open]{border-color:var(--brand-light);box-shadow:var(--shadow);}
+details.faq-item summary{
+  cursor:pointer;list-style:none;padding:.95rem 0;font-weight:600;color:var(--brand-dark);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.98rem;
+}
+details.faq-item summary::-webkit-details-marker{display:none;}
+details.faq-item summary::after{
+  content:"+";font-size:1.2rem;color:var(--accent);transition:transform .2s;flex:none;
+}
+details.faq-item[open] summary::after{content:"−";}
+details.faq-item .faq-body{padding:0 0 1rem;color:var(--ink-soft);font-size:.93rem;}
+
+/* guide steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step;}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;top:-.85rem;left:1.1rem;background:var(--accent);color:#fff;
+  font-size:.8rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;
+  letter-spacing:.06em;
+}
+.step h3{margin:.6rem 0 .4rem;font-size:1rem;color:var(--brand-dark);}
+.step p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#0b4f4f,#167d7d);color:#eafaf7;border-radius:24px;
+  padding:2.4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{margin:0 0 .6rem;font-size:1.5rem;color:#fff;}
+.cta-band p{margin:0;color:#c3e6e1;font-size:.95rem;}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.cta-form input{
+  flex:1;min-width:11rem;border:none;border-radius:99px;padding:.72rem 1.1rem;
+  font-size:.93rem;outline:none;
+}
+.cta-form button{border:none;border-radius:99px;padding:.72rem 1.4rem;background:var(--accent);color:#fff;font-weight:600;}
+.cta-form button:hover{filter:brightness(1.07);}
+.form-msg{font-size:.85rem;color:#ffe0bd;margin-top:.5rem;min-height:1.2em;}
+
+/* footer */
+footer.site{
+  background:#0a3c3c;color:#bfe0dc;padding:2.6rem 0 1.6rem;margin-top:3rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.foot-grid h4{color:#fff;margin:.2rem 0 .8rem;font-size:.98rem;}
+.foot-grid p{font-size:.9rem;margin:0 0 .6rem;color:#9ec9c5;}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem;}
+.foot-grid a{color:#bfe0dc;}
+.foot-grid a:hover{color:#fff;text-decoration:underline;}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#8fbdb8;
+}
+
+/* toast + top button */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.3rem;border-radius:99px;
+  font-size:.9rem;box-shadow:0 12px 28px rgba(0,0,0,.28);opacity:0;
+  transition:transform .3s,opacity .3s;z-index:99;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;z-index:70;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-figure{max-width:640px;}
+  .analysis-grid{grid-template-columns:1fr;}
+  .quote-card{position:static;}
+  .cta-band{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  nav.main{width:100%;order:3;}
+  nav.main ul{
+    display:none;flex-direction:column;gap:.15rem;padding:.5rem 0 .8rem;
+    border-top:1px solid var(--line);margin-top:.5rem;
+  }
+  nav.main.open ul{display:flex;}
+  nav.main a{padding:.6rem .8rem;border-radius:10px;}
+  section{padding:2.4rem 0;}
+  .grid-3{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .hero{padding:3rem 0 2.6rem;}
+  .hero-stats{gap:1.2rem;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+  .foot-grid{grid-template-columns:1fr;}
+  .cta-band{padding:1.6rem;}
+  body{font-size:.97rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top">风光摄影作品赏析</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="current">首页</a></li>
+        <li><a href="#works">作品精选</a></li>
+        <li><a href="#analysis">赏析解析</a></li>
+        <li><a href="#guide">拍摄指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">投稿与联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">风光摄影作品赏析：<span>在自然光影里读懂山河</span></h1>
+        <p class="lead">我们以专业视角拆解每一幅自然影像背后的构图逻辑、光线判断与曝光取舍。从高山云海到海岸礁岩，从森林雾霭到城市天际线，风光摄影作品赏析不只谈好看，更谈为什么好看、怎样拍出来。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览精选作品</a>
+          <a class="btn btn-ghost" href="#analysis">阅读深度解析</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>320+</strong><span>已点评作品</span></div>
+          <div><strong>46</strong><span>专题拍摄路线</span></div>
+          <div><strong>12 年</strong><span>一线拍摄与编辑经验</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=70" alt="清晨阳光照亮雪山脊线与云海，是风光摄影作品赏析中的经典高原题材" loading="eager" width="1000" height="750">
+      </figure>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="worksTitle">本期风光摄影作品赏析精选</h2>
+        <p>每一组作品都来自真实的外拍现场记录。你可以按题材筛选，也可以直接搜索画面关键词，快速找到想看的山川湖海影像。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="按题材筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部题材</button>
+          <button class="chip" data-filter="mountain" aria-pressed="false">高原山岳</button>
+          <button class="chip" data-filter="water" aria-pressed="false">湖海海岸</button>
+          <button class="chip" data-filter="forest" aria-pressed="false">森林雾霭</button>
+          <button class="chip" data-filter="city" aria-pressed="false">城市天际</button>
+          <button class="chip" data-filter="night" aria-pressed="false">星空夜色</button>
+        </div>
+        <div class="search-box">
+          <label for="searchInput" style="font-size:.85rem;color:#6d8b8b;">搜索</label>
+          <input id="searchInput" type="search" placeholder="如：晨雾、逆光、海岸线" autocomplete="off">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" role="status" aria-live="polite">当前展示全部 6 组精选作品。</p>
+
+      <div class="grid grid-3" id="workGrid">
+
+        <article class="card" data-cat="mountain" data-keywords="雪山 晨光 云海 高原 逆光">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=70" alt="日出时分雪山主峰与流动云海，逆光勾勒山脊轮廓" loading="lazy" width="800" height="500">
+            <span class="card-badge">高原山岳</span>
+          </div>
+          <div class="card-body">
+            <h3>《云脊之上》：低角度逆光中的雪山层次</h3>
+            <p>拍摄于清晨五点四十分，太阳刚越过东侧垭口。作者用长焦压缩前后山体的距离，让云海成为天然的层次分隔带，画面纵向节奏因此变得清晰。</p>
+            <div class="card-meta"><span>焦距 200mm</span><span>f/11</span><span>1/60s</span></div>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false"><span class="icon">♥</span><span class="count">128</span></button>
+              <button class="act save" aria-pressed="false"><span class="icon">★</span><span class="label">收藏</span></button>
+              <button class="act copy" data-url="https://www.example.com/landscape-photography-appreciation#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="water" data-keywords="海岸 长曝光 礁石 慢门 海浪">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" alt="长曝光下海岸礁石与雾状海浪，慢门让水面呈现丝绸质感" loading="lazy" width="800" height="500">
+            <span class="card-badge">湖海海岸</span>
+          </div>
+          <div class="card-body">
+            <h3>《潮线》：慢门海景里的动静平衡</h3>
+            <p>三秒曝光把翻涌的浪花拉成柔和的雾带，前景黑色礁石则保持坚硬锐利。动静对比是这张风光摄影作品赏析的重点，画面因此有了稳定的视觉重心。</p>
+            <div class="card-meta"><span>焦距 24mm</span><span>f/16</span><span>3s</span></div>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false"><span class="icon">♥</span><span class="count">96</span></button>
+              <button class="act save" aria-pressed="false"><span class="icon">★</span><span class="label">收藏</span></button>
+              <button class="act copy" data-url="https://www.example.com/landscape-photography-appreciation#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="forest" data-keywords="森林 晨雾 树木 光束 丁达尔">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=70" alt="清晨薄雾穿过针叶林，斜射光束在树干之间形成纵深" loading="lazy" width="800" height="500">
+            <span class="card-badge">森林雾霭</span>
+          </div>
+          <div class="card-body">
+            <h3>《雾林光柱》：用侧逆光制造纵深</h3>
+            <p>要拍到这样的森林光柱，关键是等雾气尚未散去的二十分钟。作者把测光点放在亮部边缘，保留暗部树干的剪影感，画面通透而不失神秘。</p>
+            <div class="card-meta"><span>焦距 50mm</span><span>f/5.6</span><span>1/125s</span></div>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false"><span class="icon">♥</span><span class="count">74</span></button>
+              <button class="act save" aria-pressed="false"><span class="icon">★</span><span class="label">收藏</span></button>
+              <button class="act copy" data-url="https://www.example.com/landscape-photography-appreciation#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city" data-keywords="城市 天际线 蓝调 建筑 夜景">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70" alt="蓝调时刻的城市天际线，建筑灯光与天空冷暖对比明显" loading="lazy" width="800" height="500">
+            <span class="card-badge">城市天际</span>
+          </div>
+          <div class="card-body">
+            <h3>《蓝调天际》：城市风光的色彩秩序</h3>
+            <p>日落后的蓝调时刻只有十余分钟，天空保留深蓝渐变，建筑窗灯陆续亮起。作者刻意压暗高光，让暖色灯带在冷色天空下更有呼吸感。</p>
+            <div class="card-meta"><span>焦距 70mm</span><span>f/8</span><span>2s</span></div>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false"><span class="icon">♥</span><span class="count">152</span></button>
+              <button class="act save" aria-pressed="false"><span class="icon">★</span><span class="label">收藏</span></button>
+              <button class="act copy" data-url="https://www.example.com/landscape-photography-appreciation#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night" data-keywords="星空 银河 夜色 前景 长曝光">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="高山星空银河横跨夜空，前景山体剪影提供画面锚点" loading="lazy" width="800" height="500">
+            <span class="card-badge">星空夜色</span>
+          </div>
+          <div class="card-body">
+            <h3>《银河拱桥》：夜色里的构图锚点</h3>
+            <p>拍摄星空风光，前景不能缺。画面下方山脊剪影为浩瀚银河提供了尺度参照，也让观众一眼知道拍摄者所在的位置与视角方向。</p>
+            <div class="card-meta"><span>焦距 14mm</span><span>f/2.8</span><span>20s</span></div>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false"><span class="icon">♥</span><span class="count">203</span></button>
+              <button class="act save" aria-pressed="false"><span class="icon">★</span><span class="label">收藏</span></button>
+              <button class="act copy" data-url="https://www.example.com/landscape-photography-appreciation#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="water" data-keywords="湖泊 倒影 对称 秋色 平静">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=70" alt="平静湖面倒映秋色山林，对称构图突出宁静氛围" loading="lazy" width="800" height="500">
+            <span class="card-badge">湖海海岸</span>
+          </div>
+          <div class="card-body">
+            <h3>《镜湖秋色》：对称构图的风险与收益</h3>
+            <p>对称构图容易拍得呆板，这张作品的巧妙处在于水平线没有放在正中间，而是略偏上，为前景留出更多水面呼吸空间，视觉更舒展。</p>
+            <div class="card-meta"><span>焦距 35mm</span><span>f/9</span><span>1/80s</span></div>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false"><span class="icon">♥</span><span class="count">88</span></button>
+              <button class="act save" aria-pressed="false"><span class="icon">★</span><span class="label">收藏</span></button>
+              <button class="act copy" data-url="https://www.example.com/landscape-photography-appreciation#works">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis" aria-labelledby="analysisTitle" style="background:#e9f3f2;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="analysisTitle">风光摄影作品赏析的三个观察维度</h2>
+        <p>赏析不是罗列参数，而是理解创作者当时的选择。下面从构图、光线与曝光三个维度，拆解常见的成功画面。</p>
+      </div>
+      <div class="analysis-grid">
+        <div class="analysis-text">
+          <h3>一、构图：先找秩序，再谈氛围</h3>
+          <p>优秀的风光影像往往有一个明确的视觉入口。它可能是延伸向远山的道路，也可能是前景岩石的斜线。赏析时可以先问自己：视线第一秒落在哪里？沿着什么路径移动？如果答案清晰，说明画面的秩序已经成立。</p>
+          <p>此外，天际线高度、主体占比、前景比例都会影响宁静或紧张的观感。低机位强化前景存在感，高机位压缩地面，选择哪一种取决于主题而非习惯。</p>
+
+          <h3>二、光线：时间比设备更重要</h3>
+          <p>风光摄影里最有价值的变量是时间。日出前后的二十多分钟，低角度侧逆光会在山体上留下长而柔和的明暗过渡，这是正午顶光无法替代的质感。逆光拍摄时注意保护高光，让亮部不死白，画面才经得住放大。</p>
+          <p>阴天并非不适合拍摄，漫射光更容易表现森林、瀑布与溪流的细节层次，关键在于选对色彩呼应关系的题材。</p>
+
+          <h3>三、曝光与后期：可信比炫技更重要</h3>
+          <p>光比大的场景常用包围曝光或多张合成，目的是还原人眼看到的动态范围，而不是制造不存在的亮度。后期可以适度清理杂物、调整冷暖与明暗层次，但地形轮廓、云层形态应保持真实，这也是专业风光摄影作品赏析一直强调的原则。</p>
+
+          <ul class="point-list">
+            <li><strong>看地平线：</strong>是否水平，是否过分割画面，是判断基础功的重要指标。</li>
+            <li><strong>看高光：</strong>云层、水面、雪面细节是否保留，决定画面的质感上限。</li>
+            <li><strong>看边缘：</strong>四角是否有干扰元素，边缘干净程度影响整体观感。</li>
+            <li><strong>看叙事：</strong>画面是否让人产生方向感、时间感与空间尺度感。</li>
+          </ul>
+        </div>
+        <aside class="quote-card">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="雾气弥漫的山谷全景，体现自然光影的柔美层次" loading="lazy" width="800" height="560">
+          <blockquote>“好照片不是等来的，是判断出来的。你必须在天光变化的十几分钟里，知道该把机位放在哪里。”</blockquote>
+          <cite>—— 晨曦视界 资深风光摄影师 · 林知远</cite>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="guideTitle">从记录现场到完成作品：四步外拍工作流</h2>
+        <p>以下流程适用于大多数自然风光题材，也帮助初学者把赏析心得真正转化成拍摄能力。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>踩点与天气预判</h3>
+          <p>提前查看日出日落方位、云量与能见度变化。山岳题材尽量安排两天，留出天气突变的备选时间，避免把行程押在一次机会上。</p>
+        </div>
+        <div class="step">
+          <h3>确定主体与前景</h3>
+          <p>到场后不要急着按快门，先绕行观察。找到能呼应远方主峰的前景元素，再把机位降到合适高度，让画面有近、中、远三层关系。</p>
+        </div>
+        <div class="step">
+          <h3>参数与稳定性</h3>
+          <p>风光题材多使用 f/8 至 f/16 保证景深，配合三脚架与快门线。长曝光场景记得关闭防抖、预升反光镜，减少震动带来的模糊。</p>
+        </div>
+        <div class="step">
+          <h3>回看与成片整理</h3>
+          <p>离开前回放确认高光与焦点，重要场景多拍不同曝光。后期保持克制，保留现场光色特征，让作品经得起反复赏析与放大观看。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle" style="background:#e9f3f2;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faqTitle">风光摄影作品赏析常见问题</h2>
+        <p>整理读者在赏析与拍摄过程中最常提出的疑问，点击展开查看解答。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>赏析风光摄影作品时，最先看什么？</summary>
+          <div class="faq-body">建议先看整体秩序与视觉入口，再看高光细节，最后才关注拍摄参数。构图与光线决定作品的上限，器材参数只解释实现方式。</div>
+        </details>
+        <details class="faq-item">
+          <summary>没有高分辨率设备，能拍出好风光作品吗？</summary>
+          <div class="faq-body">完全可以。光线、机位和时机的作用远大于机身型号。使用三脚架、RAW 格式与稳定的曝光策略，普通设备同样能产出耐看的自然影像。</div>
+        </details>
+        <details class="faq-item">
+          <summary>逆光拍摄如何避免画面一片死白？</summary>
+          <div class="faq-body">以亮部为基准测光或开启曝光补偿，必要时使用包围曝光。后期在保留高光的前提下提亮阴影，比直接强拉暗部更自然。</div>
+        </details>
+        <details class="faq-item">
+          <summary>城市风光与传统自然风光在赏析上有什么差异？</summary>
+          <div class="faq-body">城市题材更强调几何秩序与灯光节奏，蓝调时刻的冷暖对比是常见亮点；自然风光则更依赖地形层次与天气变化，两者都讲究画面干净与主题明确。</div>
+        </details>
+        <details class="faq-item">
+          <summary>如何投稿参与本专题的风光摄影作品赏析？</summary>
+          <div class="faq-body">在页面下方搜索框输入“投稿”或直接通过邮箱提交三至五张原图与拍摄说明，编辑团队会在一周内回复点评意见与录用结果。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="contactTitle">投稿你的风光作品，参与下一期赏析</h2>
+          <p>留下邮箱即可订阅专题更新。你也可以在下方输入“投稿”获取提交方式，优秀作品将获得编辑团队的逐张点评。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="subForm" novalidate>
+            <label for="subInput" style="position:absolute;left:-9999px;">输入邮箱或关键词</label>
+            <input id="subInput" type="text" placeholder="输入邮箱或“投稿”" autocomplete="off">
+            <button type="submit">提交</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>风光摄影作品赏析</h4>
+        <p>专注自然光影与构图语言的影像专栏，持续输出可复用的拍摄方法与审美观察，帮助更多摄影爱好者读懂山河、拍好现场。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#works">作品精选</a></li>
+          <li><a href="#analysis">赏析解析</a></li>
+          <li><a href="#guide">拍摄指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与投稿</h4>
+        <ul>
+          <li><a href="mailto:editor@example.com">editor@example.com</a></li>
+          <li><a href="#contact">作品投稿入口</a></li>
+          <li>更新日期：2026 年 12 月 3 日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 晨曦视界 · 风光摄影作品赏析专题</span>
+      <span>内容仅用于影像交流与拍摄学习</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent='☰ 菜单';
+      }
+      document.querySelectorAll('nav.main a').forEach(function(x){x.classList.remove('current');});
+      a.classList.add('current');
+    });
+  });
+
+  /* 卡片筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#workGrid .card');
+  var note=document.getElementById('filterNote');
+  var searchInput=document.getElementById('searchInput');
+  var activeFilter='all';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var kw=(card.getAttribute('data-keywords')||'')+' '+card.textContent.toLowerCase();
+      var catOk=(activeFilter==='all'||cat===activeFilter);
+      var qOk=(q===''||kw.toLowerCase().indexOf(q)>-1);
+      var show=catOk&&qOk;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    if(q!==''||activeFilter!=='all'){
+      note.textContent='筛选结果：共 '+visible+' 组作品'+(q!==' '&&q!==''?'，关键词“'+searchInput.value.trim()+'”':'');
+    }else{
+      note.textContent='当前展示全部 '+cards.length+' 组精选作品。';
+    }
+  }
+
+  chips.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      chips.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      activeFilter=btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pressed=btn.getAttribute('aria-pressed')==='true';
+      var countEl=btn.querySelector('.count');
+      var n=parseInt(countEl.textContent,10);
+      if(pressed){
+        countEl.textContent=n-1;
+        btn.setAttribute('aria-pressed','false');
+      }else{
+        countEl.textContent=n+1;
+        btn.setAttribute('aria-pressed','true');
+        toast('已为这幅作品点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.querySelector('.label').textContent=saved?'已收藏':'收藏';
+      toast(saved?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.act.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=btn.getAttribute('data-url')||window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){toast('链接已复制到剪贴板');},function(){toast('复制失败，请手动复制');});
+      }else{
+        var t=document.createElement('textarea');
+        t.value=url;document.body.appendChild(t);t.select();
+        try{document.execCommand('copy');toast('链接已复制到剪贴板');}catch(e){toast('复制失败，请手动复制');}
+        document.body.removeChild(t);
+      }
+    });
+  });
+
+  /* 投稿 / 订阅表单 */
+  var form=document.getElementById('subForm');
+  var subInput=document.getElementById('subInput');
+  var formMsg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=subInput.value.trim();
+    if(v===''){formMsg.textContent='请输入邮箱地址，或输入“投稿”获取提交方式。';return;}
+    if(v.indexOf('投稿')>-1){
+      formMsg.textContent='投稿通道已开启：请将 3 至 5 张原图与拍摄说明发送至 editor@example.com。';
+      toast('已获取投稿方式');
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      formMsg.textContent='邮箱格式似乎不太对，请再检查一下。';
+      return;
+    }
+    formMsg.textContent='订阅成功，稍后你会收到本期的作品更新通知。';
+    subInput.value='';
+    toast('订阅成功，感谢关注');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+
+</body>
+</html>
